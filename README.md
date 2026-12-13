@@ -1,23 +1,28 @@
-# FinDocs RAG (work in progress)
+# FinDocs RAG
 
-A PDF Q&A assistant built with Gemini embeddings and ChromaDB. Ask questions about a financial PDF and get answers with page citations.
+A PDF Q&A assistant built with Gemini embeddings and ChromaDB. Ask a question about a financial PDF and get an answer with page citations.
 
 ## Pipeline
 
 1. Extract text from a PDF page by page (pypdf)
 2. Split into overlapping chunks (800 characters, 150 overlap), each chunk keeps its page number
 3. Create embeddings for every chunk (Gemini, in batches with retry on rate limits)
-4. Store chunks, embeddings and page numbers in ChromaDB
-5. Answer questions using the closest chunks, with source citations
+4. Store chunks, embeddings, page numbers and a report-type label (Consolidated / Standalone / Unknown) in ChromaDB
+5. Retrieve the top matching chunks for a question and answer with Gemini, citing pages and report type
 
 ## Status
 
 - [x] PDF text extraction
 - [x] Chunking with overlap
 - [x] Embeddings in batches with rate-limit retry
-- [x] ChromaDB collection tested on sample chunks
-- [ ] Store all real chunks in ChromaDB
-- [ ] Question answering with page citations
+- [x] Chunks stored in ChromaDB with page and report-type metadata
+- [x] Question answering with page citations
+- [ ] Keep table column headers together with the numbers
+
+## Known limitations
+
+- PDF tables are flattened into text, so a model can misread columns. Always verify numbers against the cited page.
+- Report type is detected from keywords on each page; pages with neither or both words are labelled Unknown.
 
 ## Run
 
