@@ -26,7 +26,10 @@ A PDF Q&A assistant built with Gemini embeddings and ChromaDB. Ask a question ab
 
 ## Run
 
-Open findocs_rag.ipynb in Google Colab, add GEMINI_API_KEY to Colab Secrets, upload your own PDF as report.pdf, and run the cells from top to bottom.
+1. Open `findocs_rag.ipynb` in Google Colab.
+2. Add `GEMINI_API_KEY` to Colab Secrets (never paste the key in the notebook).
+3. Upload your PDF as `report.pdf`.
+4. Run the cells from top to bottom. The embedding cell takes a few minutes because of free-tier rate limits.
 
 ## Tech
 
