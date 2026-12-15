@@ -17,7 +17,7 @@ A PDF Q&A assistant built with Gemini embeddings and ChromaDB. Ask a question ab
 - [x] Embeddings in batches with rate-limit retry
 - [x] Chunks stored in ChromaDB with page and report-type metadata
 - [x] Question answering with page citations
-- [ ] Keep table column headers together with the numbers
+- [x] Keep table column headers together with the numbers
 
 ## Known limitations
 
