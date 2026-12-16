@@ -23,6 +23,7 @@ A PDF Q&A assistant built with Gemini embeddings and ChromaDB. Ask a question ab
 
 - PDF tables are flattened into text, so a model can misread columns. Always verify numbers against the cited page.
 - Report type is detected from keywords on each page; pages with neither or both words are labelled Unknown.
+- Only text-based PDFs work. Scanned PDFs have no text layer, so pages come back empty.
 
 ## Run
 
